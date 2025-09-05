@@ -1,0 +1,33 @@
+# Backend .dockerignore
+target/
+!target/order-car-management-1.0.0.jar
+*.log
+logs/
+.DS_Store
+.idea/
+*.iml
+.vscode/
+.git/
+.gitignore
+README.md
+docker/
+docker-compose.yml
+Dockerfile.*
+.env
+.env.local
+.env.production
+.env.development
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

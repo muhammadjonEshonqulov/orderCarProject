@@ -1,0 +1,31 @@
+# Frontend .dockerignore
+node_modules/
+dist/
+.DS_Store
+.idea/
+*.iml
+.vscode/
+.git/
+.gitignore
+README.md
+.env
+.env.local
+.env.production
+.env.development
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coverage/
+.nyc_output/
+.cache/
+.temp/
+.tmp/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
