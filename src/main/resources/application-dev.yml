@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ordercar_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true   # Dev uchun SQL loglarini ko‘rish qulay
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+security:
+  jwt:
+    secret: dev-secret-key-ordercar-12345678901234567890
+    expiration: 86400000 # 24 soat
+
+server:
+  port: 8080
+
+logging:
+  level:
+    uz.ordercar: DEBUG
+    org.springframework.security: DEBUG
+    org.springdoc: DEBUG

@@ -1,0 +1,73 @@
+# application.yml - Swagger konfiguratsiyasi
+spring:
+  application:
+    name: ordercar-management
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  main:
+    allow-bean-definition-overriding: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ordercar_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  security:
+    jwt:
+      secret: ${JWT_SECRET:default-ordercar-secret-key-1234567890}
+      expiration: ${JWT_EXPIRATION:86400000} # 24 hours
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+
+# OpenAPI/Swagger konfiguratsiyasi
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    try-it-out-enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+    filter: false
+  show-actuator: true
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+logging:
+  level:
+    uz.ordercar: INFO
+    org.springframework.security: INFO
+    org.springdoc: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+info:
+  app:
+    name: OrderCar Management System
+    description: Avtomobil Zavodi Buyurtma va Ombor Boshqaruv Tizimi
+    version: 1.0.0
+    developer: OrderCar Team
