@@ -3,22 +3,25 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
       <div>
-        <h1 class="text-2xl font-bold text-gray-900">Cars Management</h1>
+        <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Cars Management</h1>
         <p class="text-gray-600">Manage your car inventory</p>
       </div>
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap gap-2 w-full sm:w-auto">
         <Button
           v-if="authStore.isManager"
           @click="openCreateModal"
           icon="Plus"
+          class="flex-1 sm:flex-none"
         >
-          Add New Car
+          <span class="hidden sm:inline">Add New Car</span>
+          <span class="sm:hidden">Add Car</span>
         </Button>
         <Button
           variant="outline"
           @click="refreshData"
           icon="RefreshCw"
           :loading="carStore.isLoading"
+          class="flex-1 sm:flex-none"
         >
           Refresh
         </Button>
@@ -26,6 +29,7 @@
           variant="outline"
           @click="exportData"
           icon="Download"
+          class="flex-1 sm:flex-none"
         >
           Export
         </Button>
@@ -33,7 +37,7 @@
     </div>
 
     <!-- Stats Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <Card title="Total Cars">
         <div class="flex items-center">
           <div class="flex-shrink-0">
@@ -43,7 +47,7 @@
           </div>
           <div class="ml-4">
             <p class="text-sm font-medium text-gray-500">Total Cars</p>
-            <p class="text-2xl font-semibold text-gray-900">{{ carStore.cars.length }}</p>
+            <p class="text-2xl font-semibold text-gray-900">{{ (carStore.cars || []).length }}</p>
           </div>
         </div>
       </Card>
@@ -93,7 +97,7 @@
 
     <!-- Filters -->
     <Card title="Filters">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Select
           v-model="filters.modelId"
           label="Model"
@@ -146,12 +150,23 @@
 <!--      </template>-->
 
       <template #cell-price="{ value }">
-        {{ formatCurrency(value.price ?? value.model?.price) }}
+        {{ formatCurrency(value?.price ?? value?.model?.price ?? 0) }}
       </template>
 
-
       <template #cell-model="{ value }">
-        {{ value.name }} ({{ value.brand }})
+        {{ value?.name ?? 'N/A' }} ({{ value?.brand ?? 'N/A' }})
+      </template>
+
+      <template #cell-color="{ value }">
+        {{ value || 'N/A' }}
+      </template>
+
+      <template #cell-productionYear="{ value }">
+        {{ value || 'N/A' }}
+      </template>
+
+      <template #cell-vin="{ value }">
+        {{ value || 'N/A' }}
       </template>
     </DataTable>
 
@@ -161,7 +176,7 @@
       class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50"
       @click="closeModal"
     >
-      <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white" @click.stop>
+      <div class="relative top-4 sm:top-20 mx-auto p-4 sm:p-5 border w-full max-w-sm sm:w-96 shadow-lg rounded-md bg-white m-4" @click.stop>
         <div class="mt-3">
           <h3 class="text-lg font-medium text-gray-900 mb-4">
             {{ editingCar ? 'Edit Car' : 'Add New Car' }}
@@ -229,7 +244,7 @@
       class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50"
       @click="closeStatusModal"
     >
-      <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white" @click.stop>
+      <div class="relative top-4 sm:top-20 mx-auto p-4 sm:p-5 border w-full max-w-sm sm:w-96 shadow-lg rounded-md bg-white m-4" @click.stop>
         <div class="mt-3">
           <h3 class="text-lg font-medium text-gray-900 mb-4">
             Update Car Status
@@ -364,7 +379,7 @@ const statusOptions = Object.values(CarStatus).map(status => ({
 }));
 
 const filteredCars = computed(() => {
-  let cars = carStore.cars;
+  let cars = carStore.cars || [];
 
   if (filters.modelId) {
     cars = cars.filter(car => car && car.model && car.model.id === Number(filters.modelId));
@@ -383,15 +398,15 @@ const filteredCars = computed(() => {
 
 // Stats computed properties
 const availableCount = computed(() =>
-  carStore.cars.filter(car => car && car.status === 'AVAILABLE').length
+  (carStore.cars || []).filter(car => car && car.status === 'AVAILABLE').length
 );
 
 const reservedCount = computed(() =>
-  carStore.cars.filter(car => car && car.status === 'RESERVED').length
+  (carStore.cars || []).filter(car => car && car.status === 'RESERVED').length
 );
 
 const maintenanceCount = computed(() =>
-  carStore.cars.filter(car => car && car.status === 'MAINTENANCE').length
+  (carStore.cars || []).filter(car => car && car.status === 'MAINTENANCE').length
 );
 
 const getStatusBadgeClass = (status: CarStatus): string => {

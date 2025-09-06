@@ -3,18 +3,20 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
       <div>
-        <h1 class="text-2xl font-bold text-gray-900">Users Management</h1>
+        <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Users Management</h1>
         <p class="text-gray-600">Manage system users</p>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <Button @click="openCreateModal" icon="Plus">
-          Add New User
+      <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+        <Button @click="openCreateModal" icon="Plus" class="flex-1 sm:flex-none">
+          <span class="hidden sm:inline">Add New User</span>
+          <span class="sm:hidden">Add User</span>
         </Button>
         <Button
           variant="outline"
           @click="refreshData"
           icon="RefreshCw"
           :loading="userStore.isLoading"
+          class="flex-1 sm:flex-none"
         >
           Refresh
         </Button>
@@ -22,6 +24,7 @@
           variant="outline"
           @click="exportData"
           icon="Download"
+          class="flex-1 sm:flex-none"
         >
           Export
         </Button>
@@ -29,7 +32,7 @@
     </div>
 
     <!-- Stats Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <Card title="Total Users">
         <div class="flex items-center">
           <div class="flex-shrink-0">

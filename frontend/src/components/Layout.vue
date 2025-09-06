@@ -1,9 +1,16 @@
 <template>
   <div class="min-h-screen bg-gray-50">
+    <!-- Mobile overlay -->
+    <div
+        v-if="sidebarOpen"
+        class="fixed inset-0 z-40 bg-gray-600 bg-opacity-75 lg:hidden"
+        @click="toggleSidebar"
+    ></div>
+    
     <!-- Sidebar -->
     <div
         class="fixed inset-y-0 z-50 bg-white shadow-lg transition-all duration-300 ease-in-out"
-        :class="sidebarOpen ? 'left-0 w-64' : 'left-4 w-16'"
+        :class="sidebarOpen ? 'left-0 w-64' : '-left-64 lg:left-4 lg:w-16'"
     >
       <div class="flex items-center h-16 border-b border-gray-200" :class="sidebarOpen ? 'justify-between px-6' : 'justify-center px-3'">
         <h1 v-if="sidebarOpen" class="text-xl font-bold text-gray-900">OrderCar</h1>
@@ -43,6 +50,13 @@
       <div class="sticky top-0 z-40 bg-white shadow-sm border-b border-gray-200">
         <div class="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
           <div class="flex items-center">
+            <!-- Mobile menu button -->
+            <button
+                @click="toggleSidebar"
+                class="lg:hidden p-2 rounded-md hover:bg-gray-100 transition-colors mr-3"
+            >
+              <Menu class="w-5 h-5 text-gray-600"/>
+            </button>
             <h2 class="text-lg font-semibold text-gray-900">{{ currentPageTitle }}</h2>
           </div>
 
@@ -109,11 +123,20 @@ const router = useRouter();
 const route = useRoute();
 const authStore = useAuthStore();
 
-// Sidebar state
-const sidebarOpen = ref(true);
+// Sidebar state - closed by default on mobile, open on desktop
+const sidebarOpen = ref(false);
 
 const toggleSidebar = () => {
   sidebarOpen.value = !sidebarOpen.value;
+};
+
+// Handle responsive behavior
+const handleResize = () => {
+  if (typeof window !== 'undefined' && window.innerWidth >= 1024) { // lg breakpoint
+    sidebarOpen.value = true;
+  } else {
+    sidebarOpen.value = false;
+  }
 };
 
 const userMenuOpen = ref(false);
@@ -160,16 +183,27 @@ const logout = () => {
 // Close menus when clicking outside
 const handleClickOutside = (event: Event) => {
   const target = event.target as HTMLElement;
-  if (!target.closest('.relative')) {
+  if (target && !target.closest('.relative')) {
     userMenuOpen.value = false;
   }
 };
 
 onMounted(() => {
-  document.addEventListener('click', handleClickOutside);
+  if (typeof document !== 'undefined') {
+    document.addEventListener('click', handleClickOutside);
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('resize', handleResize);
+    handleResize(); // Set initial state based on screen size
+  }
 });
 
 onUnmounted(() => {
-  document.removeEventListener('click', handleClickOutside);
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('click', handleClickOutside);
+  }
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('resize', handleResize);
+  }
 });
 </script>

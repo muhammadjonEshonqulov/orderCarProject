@@ -14,7 +14,7 @@
                 v-for="column in columns"
                 :key="column.key"
                 :class="[
-                  'px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider',
+                  'px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider',
                   column.width ? `w-${column.width}` : ''
                 ]"
               >
@@ -29,14 +29,14 @@
                   </button>
                 </div>
               </th>
-              <th v-if="actions.length > 0" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th v-if="actions.length > 0" class="px-3 sm:px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Actions
               </th>
             </tr>
           </thead>
           <tbody class="bg-white divide-y divide-gray-200">
             <tr v-if="loading" class="animate-pulse">
-              <td :colspan="columns.length + (actions.length > 0 ? 1 : 0)" class="px-6 py-4">
+              <td :colspan="columns.length + (actions.length > 0 ? 1 : 0)" class="px-3 sm:px-6 py-4">
                 <div class="flex items-center justify-center">
                   <Loader2 class="h-6 w-6 animate-spin text-blue-500" />
                   <span class="ml-2 text-gray-500">Loading...</span>
@@ -44,7 +44,7 @@
               </td>
             </tr>
             <tr v-else-if="data.length === 0">
-              <td :colspan="columns.length + (actions.length > 0 ? 1 : 0)" class="px-6 py-4 text-center text-gray-500">
+              <td :colspan="columns.length + (actions.length > 0 ? 1 : 0)" class="px-3 sm:px-6 py-4 text-center text-gray-500">
                 No data available
               </td>
             </tr>
@@ -57,7 +57,7 @@
               <td
                 v-for="column in columns"
                 :key="column.key"
-                class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                class="px-3 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900"
               >
                 <slot
                   :name="`cell-${column.key}`"
@@ -67,8 +67,8 @@
                   {{ formatValue(getNestedValue(item, column.key), column.key) }}
                 </slot>
               </td>
-              <td v-if="actions.length > 0" class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                <div class="flex items-center justify-end space-x-2">
+              <td v-if="actions.length > 0" class="px-3 sm:px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                <div class="flex items-center justify-end space-x-1 sm:space-x-2">
                   <button
                     v-for="action in actions"
                     :key="action.key"
@@ -87,9 +87,9 @@
       </div>
       
       <!-- Pagination -->
-      <div v-if="pagination && pagination.total > pagination.size" class="px-6 py-4 border-t border-gray-200">
-        <div class="flex items-center justify-between">
-          <div class="text-sm text-gray-700">
+      <div v-if="pagination && pagination.total > pagination.size" class="px-3 sm:px-6 py-4 border-t border-gray-200">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-sm text-gray-700 text-center sm:text-left">
             Showing {{ (pagination.page * pagination.size) + 1 }} to 
             {{ Math.min((pagination.page + 1) * pagination.size, pagination.total) }} of 
             {{ pagination.total }} results
@@ -181,19 +181,29 @@ const formatValue = (value: any, key: string): string => {
     return value ? 'Yes' : 'No';
   }
   
-  if (typeof value === 'object' && value.name) {
+  if (typeof value === 'object' && value !== null && value.name) {
     return value.name;
   }
   
   if (key.includes('Date') || key.includes('date')) {
-    return new Date(value).toLocaleDateString();
+    try {
+      return new Date(value).toLocaleDateString();
+    } catch {
+      return '';
+    }
   }
   
   if (key.includes('price') || key.includes('amount')) {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD'
-    }).format(value);
+    try {
+      const numValue = Number(value);
+      if (!Number.isFinite(numValue)) return '—';
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD'
+      }).format(numValue);
+    } catch {
+      return '—';
+    }
   }
   
   return String(value);

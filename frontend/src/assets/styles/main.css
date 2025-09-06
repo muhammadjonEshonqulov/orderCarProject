@@ -82,11 +82,11 @@
   }
 
   .card-header {
-    @apply flex flex-col space-y-1.5 p-6;
+    @apply flex flex-col space-y-1.5 p-4 sm:p-6;
   }
 
   .card-title {
-    @apply text-2xl font-semibold leading-none tracking-tight text-gray-900;
+    @apply text-xl sm:text-2xl font-semibold leading-none tracking-tight text-gray-900;
   }
 
   .card-description {
@@ -94,10 +94,29 @@
   }
 
   .card-content {
-    @apply p-6 pt-0;
+    @apply p-4 sm:p-6 pt-0;
   }
 
   .card-footer {
-    @apply flex items-center p-6 pt-0;
+    @apply flex items-center p-4 sm:p-6 pt-0;
+  }
+
+  /* Mobile-specific improvements */
+  @media (max-width: 640px) {
+    .btn {
+      @apply text-xs px-3 py-2;
+    }
+    
+    .card-header {
+      @apply p-4;
+    }
+    
+    .card-content {
+      @apply p-4;
+    }
+    
+    .card-footer {
+      @apply p-4;
+    }
   }
 }
