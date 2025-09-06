@@ -47,7 +47,7 @@
           </div>
         </div>
       </Card>
-      
+
       <Card title="Available Cars">
         <div class="flex items-center">
           <div class="flex-shrink-0">
@@ -61,7 +61,7 @@
           </div>
         </div>
       </Card>
-      
+
       <Card title="Reserved Cars">
         <div class="flex items-center">
           <div class="flex-shrink-0">
@@ -75,7 +75,7 @@
           </div>
         </div>
       </Card>
-      
+
       <Card title="Maintenance Cars">
         <div class="flex items-center">
           <div class="flex-shrink-0">
@@ -140,11 +140,16 @@
           {{ value }}
         </span>
       </template>
-      
+
+<!--      <template #cell-price="{ value }">-->
+<!--        {{ formatCurrency(value) }}-->
+<!--      </template>-->
+
       <template #cell-price="{ value }">
-        {{ formatCurrency(value) }}
+        {{ formatCurrency(value.price ?? value.model?.price) }}
       </template>
-      
+
+
       <template #cell-model="{ value }">
         {{ value.name }} ({{ value.brand }})
       </template>
@@ -161,7 +166,7 @@
           <h3 class="text-lg font-medium text-gray-900 mb-4">
             {{ editingCar ? 'Edit Car' : 'Add New Car' }}
           </h3>
-          
+
           <form @submit.prevent="handleSubmit" class="space-y-4">
             <Select
               v-model="form.modelId"
@@ -170,7 +175,7 @@
               required
               :error="errors.modelId"
             />
-            
+
             <Select
               v-model="form.color"
               label="Color"
@@ -178,7 +183,7 @@
               required
               :error="errors.color"
             />
-            
+
             <Input
               v-model="form.productionYear"
               type="number"
@@ -187,7 +192,7 @@
               required
               :error="errors.productionYear"
             />
-            
+
             <Input
               v-model="form.price"
               type="number"
@@ -196,7 +201,7 @@
               required
               :error="errors.price"
             />
-            
+
             <Input
               v-model="form.vin"
               label="VIN"
@@ -204,7 +209,7 @@
               required
               :error="errors.vin"
             />
-            
+
             <div class="flex justify-end space-x-3 pt-4">
               <Button type="button" variant="outline" @click="closeModal">
                 Cancel
@@ -229,7 +234,7 @@
           <h3 class="text-lg font-medium text-gray-900 mb-4">
             Update Car Status
           </h3>
-          
+
           <form @submit.prevent="handleStatusUpdate" class="space-y-4">
             <Select
               v-model="statusForm.status"
@@ -237,7 +242,7 @@
               :options="statusOptions"
               required
             />
-            
+
             <div class="flex justify-end space-x-3 pt-4">
               <Button type="button" variant="outline" @click="closeStatusModal">
                 Cancel
@@ -326,18 +331,18 @@ const columns = [
 
 const tableActions = computed(() => {
   const actions = [];
-  
+
   if (authStore.isManager) {
     actions.push(
       { key: 'edit', icon: Edit, classes: 'text-blue-600 hover:text-blue-800' },
       { key: 'status', icon: Settings, classes: 'text-green-600 hover:text-green-800' }
     );
   }
-  
+
   if (authStore.isAdmin) {
     actions.push({ key: 'delete', icon: Trash2, classes: 'text-red-600 hover:text-red-800' });
   }
-  
+
   return actions;
 });
 
@@ -360,32 +365,32 @@ const statusOptions = Object.values(CarStatus).map(status => ({
 
 const filteredCars = computed(() => {
   let cars = carStore.cars;
-  
+
   if (filters.modelId) {
     cars = cars.filter(car => car && car.model && car.model.id === Number(filters.modelId));
   }
-  
+
   if (filters.color) {
     cars = cars.filter(car => car && car.color === filters.color);
   }
-  
+
   if (filters.status) {
     cars = cars.filter(car => car && car.status === filters.status);
   }
-  
+
   return cars;
 });
 
 // Stats computed properties
-const availableCount = computed(() => 
+const availableCount = computed(() =>
   carStore.cars.filter(car => car && car.status === 'AVAILABLE').length
 );
 
-const reservedCount = computed(() => 
+const reservedCount = computed(() =>
   carStore.cars.filter(car => car && car.status === 'RESERVED').length
 );
 
-const maintenanceCount = computed(() => 
+const maintenanceCount = computed(() =>
   carStore.cars.filter(car => car && car.status === 'MAINTENANCE').length
 );
 
@@ -399,12 +404,18 @@ const getStatusBadgeClass = (status: CarStatus): string => {
   return statusClasses[status] || 'bg-gray-100 text-gray-800';
 };
 
-const formatCurrency = (amount: number): string => {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD'
-  }).format(amount);
-};
+const formatCurrency = (amount: number | string | null | undefined) => {
+  const n = Number(amount)
+  if (!Number.isFinite(n)) return '—'           // yoki $0.00
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n)
+}
+
+// const formatCurrency = (amount: number): string => {
+//   return new Intl.NumberFormat('en-US', {
+//     style: 'currency',
+//     currency: 'USD'
+//   }).format(amount);
+// };
 
 const openCreateModal = () => {
   showCreateModal.value = true;
@@ -452,7 +463,7 @@ const resetForm = () => {
   form.productionYear = new Date().getFullYear();
   form.price = 0;
   form.vin = '';
-  
+
   Object.keys(errors).forEach(key => {
     errors[key as keyof typeof errors] = '';
   });
@@ -460,40 +471,40 @@ const resetForm = () => {
 
 const validateForm = (): boolean => {
   let isValid = true;
-  
+
   if (!form.modelId) {
     errors.modelId = 'Model is required';
     isValid = false;
   }
-  
+
   if (!form.color) {
     errors.color = 'Color is required';
     isValid = false;
   }
-  
+
   if (!form.productionYear || form.productionYear < 1900 || form.productionYear > new Date().getFullYear() + 1) {
     errors.productionYear = 'Valid production year is required';
     isValid = false;
   }
-  
+
   if (!form.price || form.price <= 0) {
     errors.price = 'Valid price is required';
     isValid = false;
   }
-  
+
   if (!form.vin.trim()) {
     errors.vin = 'VIN is required';
     isValid = false;
   }
-  
+
   return isValid;
 };
 
 const handleSubmit = async () => {
   if (!validateForm()) return;
-  
+
   isSubmitting.value = true;
-  
+
   try {
     if (editingCar.value) {
       await carStore.updateCar(editingCar.value.id, form);
@@ -502,7 +513,7 @@ const handleSubmit = async () => {
       await carStore.createCar(form);
       toast.success('Car created successfully');
     }
-    
+
     closeModal();
   } catch (error) {
     toast.error('Failed to save car');
@@ -513,9 +524,9 @@ const handleSubmit = async () => {
 
 const handleStatusUpdate = async () => {
   if (!selectedCar.value) return;
-  
+
   isSubmitting.value = true;
-  
+
   try {
     await carStore.updateCarStatus(selectedCar.value.id, statusForm.status);
     toast.success('Car status updated successfully');
@@ -595,7 +606,7 @@ const exportData = () => {
   link.download = `cars-${new Date().toISOString().split('T')[0]}.csv`;
   link.click();
   window.URL.revokeObjectURL(url);
-  
+
   toast.success('Cars data exported successfully');
 };
 

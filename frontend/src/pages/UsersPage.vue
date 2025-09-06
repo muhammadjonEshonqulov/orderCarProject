@@ -241,7 +241,7 @@ const form = reactive<CreateUserRequest>({
   password: '',
   fullName: '',
   email: '',
-  role: 'USER' as UserRole
+  role: UserRole.OPERATOR
 });
 
 const errors = reactive({
@@ -306,10 +306,9 @@ const getRoleBadgeClass = (role: UserRole): string => {
   const roleClasses = {
     ADMIN: 'bg-red-100 text-red-800',
     MANAGER: 'bg-blue-100 text-blue-800',
-    OPERATOR: 'bg-green-100 text-green-800',
-    USER: 'bg-gray-100 text-gray-800'
+    OPERATOR: 'bg-green-100 text-green-800'
   };
-  return roleClasses[role] || 'bg-gray-100 text-gray-800';
+  return roleClasses[role] || 'bg-green-100 text-green-800';
 };
 
 const openCreateModal = () => {
@@ -346,7 +345,7 @@ const resetForm = () => {
   form.password = '';
   form.fullName = '';
   form.email = '';
-  form.role = 'USER' as UserRole;
+  form.role = UserRole.OPERATOR;
   
   Object.keys(errors).forEach(key => {
     errors[key as keyof typeof errors] = '';

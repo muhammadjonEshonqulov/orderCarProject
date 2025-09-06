@@ -45,8 +45,7 @@ export interface User {
 export enum UserRole {
   ADMIN = 'ADMIN',
   MANAGER = 'MANAGER',
-  OPERATOR = 'OPERATOR',
-  USER = 'USER'
+  OPERATOR = 'OPERATOR'
 }
 
 // Car Model types
