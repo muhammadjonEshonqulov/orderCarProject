@@ -125,6 +125,7 @@
             v-model="filters.startDate"
             type="date"
             label="Start Date"
+            placeholder="Select date"
             @change="applyFilters"
         />
         <div class="flex items-end">
@@ -218,6 +219,7 @@ import {useCarStore} from '@/stores/cars';
 import {useCarModelStore} from '@/stores/carModels';
 import Card from '@/components/ui/Card.vue';
 import Button from '@/components/ui/Button.vue';
+import Input from '@/components/ui/Input.vue';
 import Select from '@/components/ui/Select.vue';
 import DataTable from '@/components/ui/DataTable.vue';
 import CreateOrderModal from '@/components/modals/CreateOrderModal.vue';

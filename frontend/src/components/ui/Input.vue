@@ -17,7 +17,7 @@
         @blur="handleBlur"
         @focus="handleFocus"
       />
-      <component v-if="icon" :is="icon" class="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+      <component v-if="icon" :is="icon" class="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
     </div>
     <p v-if="error" class="text-sm text-red-600">{{ error }}</p>
     <p v-if="helpText && !error" class="text-sm text-gray-500">{{ helpText }}</p>
@@ -55,7 +55,7 @@ const emit = defineEmits<{
 const inputClasses = computed(() => {
   const baseClasses = 'input w-full';
   const errorClasses = props.error ? 'border-red-300 focus:border-red-500 focus:ring-red-500' : '';
-  const iconClasses = props.icon ? 'pl-10' : '';
+  const iconClasses = props.icon ? 'pr-10' : '';
   
   return `${baseClasses} ${errorClasses} ${iconClasses}`;
 });
