@@ -150,7 +150,7 @@
 <!--      </template>-->
 
       <template #cell-price="{ value }">
-        {{ formatCurrency(value?.price ?? value?.model?.price ?? 0) }}
+        {{ formatCurrency(value?.model?.price ?? 0) }}
       </template>
 
       <template #cell-model="{ value }">
@@ -206,15 +206,6 @@
               placeholder="2024"
               required
               :error="errors.productionYear"
-            />
-
-            <Input
-              v-model="form.price"
-              type="number"
-              label="Price"
-              placeholder="50000"
-              required
-              :error="errors.price"
             />
 
             <Input
@@ -318,7 +309,6 @@ const form = reactive<CreateCarRequest>({
   modelId: 0,
   color: 'WHITE' as CarColor,
   productionYear: new Date().getFullYear(),
-  price: 0,
   vin: ''
 });
 
@@ -330,7 +320,6 @@ const errors = reactive({
   modelId: '',
   color: '',
   productionYear: '',
-  price: '',
   vin: ''
 });
 
@@ -450,7 +439,6 @@ const openEditModal = (car: Car) => {
   form.modelId = car.model.id;
   form.color = car.color;
   form.productionYear = car.productionYear;
-  form.price = car.price;
   form.vin = car.vin;
   showModal.value = true;
 };
@@ -476,7 +464,6 @@ const resetForm = () => {
   form.modelId = 0;
   form.color = 'WHITE' as CarColor;
   form.productionYear = new Date().getFullYear();
-  form.price = 0;
   form.vin = '';
 
   Object.keys(errors).forEach(key => {
@@ -499,11 +486,6 @@ const validateForm = (): boolean => {
 
   if (!form.productionYear || form.productionYear < 1900 || form.productionYear > new Date().getFullYear() + 1) {
     errors.productionYear = 'Valid production year is required';
-    isValid = false;
-  }
-
-  if (!form.price || form.price <= 0) {
-    errors.price = 'Valid price is required';
     isValid = false;
   }
 
@@ -607,7 +589,7 @@ const exportData = () => {
       car.model.brand,
       car.color,
       car.productionYear,
-      car.price,
+      car.model.price,
       car.status,
       car.vin
     ].join(','))

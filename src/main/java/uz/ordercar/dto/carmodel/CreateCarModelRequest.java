@@ -9,6 +9,9 @@ public class CreateCarModelRequest {
     @Size(max = 100, message = "Model nomi 100 belgidan oshmasligi kerak")
     private String name;
 
+    @Size(max = 50, message = "Brend nomi 50 belgidan oshmasligi kerak")
+    private String brand;
+
     @Size(max = 1000, message = "Tavsif 1000 belgidan oshmasligi kerak")
     private String description;
 
@@ -26,6 +29,9 @@ public class CreateCarModelRequest {
     // Getters and Setters
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
+
+    public String getBrand() { return brand; }
+    public void setBrand(String brand) { this.brand = brand; }
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }

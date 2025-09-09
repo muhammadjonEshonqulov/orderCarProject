@@ -15,8 +15,8 @@ import java.util.Optional;
 @Repository
 public interface CarRepository extends BaseRepository<Car, Long> {
 
-    @Query("SELECT c FROM Car c WHERE c.vinNumber = :vinNumber AND c.deleted = false")
-    Optional<Car> findByVinNumber(@Param("vinNumber") String vinNumber);
+    @Query("SELECT c FROM Car c WHERE c.vin = :vin AND c.deleted = false")
+    Optional<Car> findByVin(@Param("vin") String vin);
 
     @Query("SELECT c FROM Car c WHERE c.model = :model AND c.deleted = false")
     List<Car> findByModel(@Param("model") CarModel model);
@@ -51,6 +51,6 @@ public interface CarRepository extends BaseRepository<Car, Long> {
     List<Car> findWithFilters(@Param("modelId") Long modelId, @Param("color") CarColor color,
                               @Param("status") CarStatus status, @Param("productionYear") Integer productionYear);
 
-    @Query("SELECT CASE WHEN COUNT(c) > 0 THEN true ELSE false END FROM Car c WHERE c.vinNumber = :vinNumber AND c.deleted = false")
-    boolean existsByVinNumber(@Param("vinNumber") String vinNumber);
+    @Query("SELECT CASE WHEN COUNT(c) > 0 THEN true ELSE false END FROM Car c WHERE c.vin = :vin AND c.deleted = false")
+    boolean existsByVin(@Param("vin") String vin);
 }

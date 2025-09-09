@@ -23,7 +23,7 @@ public class CarMapper {
         CarResponse response = new CarResponse();
         response.setId(car.getId());
         response.setColor(car.getColor());
-        response.setVinNumber(car.getVinNumber());
+        response.setVin(car.getVin());
         response.setStatus(car.getStatus());
         response.setProductionYear(car.getProductionYear());
         response.setCreatedAt(car.getCreatedAt());
@@ -52,7 +52,7 @@ public class CarMapper {
 
         Car car = new Car();
         car.setColor(request.getColor());
-        car.setVinNumber(request.getVinNumber());
+        car.setVin(request.getVin());
         car.setProductionYear(request.getProductionYear());
 
         return car;
@@ -64,7 +64,7 @@ public class CarMapper {
         }
 
         car.setColor(request.getColor());
-        car.setVinNumber(request.getVinNumber());
+        car.setVin(request.getVin());
         car.setProductionYear(request.getProductionYear());
     }
 }

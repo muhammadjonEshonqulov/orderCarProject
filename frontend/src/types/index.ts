@@ -86,7 +86,6 @@ export interface Car {
   model: CarModel;
   color: CarColor;
   productionYear: number;
-  price: number;
   status: CarStatus;
   vin: string;
   createdAt: string;
@@ -97,7 +96,6 @@ export interface CreateCarRequest {
   modelId: number;
   color: CarColor;
   productionYear: number;
-  price: number;
   vin: string;
 }
 
@@ -130,13 +128,12 @@ export interface Order {
   customerName: string;
   customerEmail: string;
   customerPhone: string;
-  car: Car;
+  carModel: CarModel;
   status: OrderStatus;
   totalAmount: number;
-  orderDate: string;
+  createdAt: string;
   deliveryDate?: string;
   notes?: string;
-  createdAt: string;
   updatedAt: string;
 }
 

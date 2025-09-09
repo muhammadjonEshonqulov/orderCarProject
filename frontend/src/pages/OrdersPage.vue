@@ -158,12 +158,12 @@
         {{ formatCurrency(value) }}
       </template>
 
-      <template #cell-orderDate="{ value }">
+      <template #cell-createdAt="{ value }">
         {{ formatDate(value) }}
       </template>
 
-      <template #cell-car="{ value }">
-        {{ value?.model?.name || 'Unknown Model' }} ({{ value?.model?.brand || 'Unknown Brand' }})
+      <template #cell-carModel="{ value }">
+        {{ value?.name || 'Unknown Model' }} ({{ value?.brand || 'Unknown Brand' }})
       </template>
     </DataTable>
 
@@ -251,10 +251,10 @@ const columns = [
   {key: 'id', label: 'ID', width: '16'},
   {key: 'orderNumber', label: 'Order #', sortable: true},
   {key: 'customerName', label: 'Customer', sortable: true},
-  {key: 'car', label: 'Car', sortable: true},
+  {key: 'carModel', label: 'Car', sortable: true},
   {key: 'totalAmount', label: 'Amount', sortable: true},
   {key: 'status', label: 'Status', sortable: true},
-  {key: 'orderDate', label: 'Order Date', sortable: true}
+  {key: 'createdAt', label: 'Order Date', sortable: true}
 ];
 
 const tableActions = computed(() => {
@@ -290,7 +290,7 @@ computed(() => {
       .filter(car => car && car.status === 'AVAILABLE')
       .map(car => ({
         value: car.id,
-        label: `${car.model?.name || 'Unknown Model'} (${car.model?.brand || 'Unknown Brand'}) - ${car.color || 'Unknown Color'} - ${formatCurrency(car.price || 0)}`
+        label: `${car.model?.name || 'Unknown Model'} (${car.model?.brand || 'Unknown Brand'}) - ${car.color || 'Unknown Color'} - ${formatCurrency(car.model?.price || 0)}`
       }));
 });
 const filteredOrders = computed(() => {
@@ -301,12 +301,12 @@ const filteredOrders = computed(() => {
   }
 
   if (filters.modelId) {
-    orders = orders.filter(order => order && order.car && order.car.model && order.car.model.id === Number(filters.modelId));
+    orders = orders.filter(order => order && order.carModel && order.carModel.id === Number(filters.modelId));
   }
 
   if (filters.startDate) {
     const startDate = new Date(filters.startDate);
-    orders = orders.filter(order => order && order.orderDate && new Date(order.orderDate) >= startDate);
+    orders = orders.filter(order => order && order.createdAt && new Date(order.createdAt) >= startDate);
   }
 
   return orders;
@@ -441,10 +441,10 @@ const exportData = () => {
     ...filteredOrders.value.map(order => [
       order.orderNumber,
       order.customerName,
-      `${order.car?.model?.name || 'Unknown Model'} (${order.car?.model?.brand || 'Unknown Brand'})`,
+      `${order.carModel?.name || 'Unknown Model'} (${order.carModel?.brand || 'Unknown Brand'})`,
       order.totalAmount,
       order.status,
-      new Date(order.orderDate).toLocaleDateString(),
+      new Date(order.createdAt).toLocaleDateString(),
       order.deliveryDate ? new Date(order.deliveryDate).toLocaleDateString() : ''
     ].join(','))
   ].join('\n');

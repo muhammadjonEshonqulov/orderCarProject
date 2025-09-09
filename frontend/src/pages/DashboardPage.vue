@@ -114,7 +114,7 @@
               <p class="text-sm text-gray-500">{{ car.model.brand }} • {{ car.color }}</p>
             </div>
             <div class="text-right">
-              <p class="font-medium text-gray-900">{{ formatCurrency(car.price) }}</p>
+              <p class="font-medium text-gray-900">{{ formatCurrency(car.model?.price) }}</p>
               <p class="text-sm text-gray-500">{{ car.productionYear }}</p>
             </div>
           </div>

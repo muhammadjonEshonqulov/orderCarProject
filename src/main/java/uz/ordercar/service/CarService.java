@@ -79,8 +79,8 @@ public class CarService {
         car.setModel(carModel);
 
         // Generate VIN number if not provided
-        if (request.getVinNumber() == null || request.getVinNumber().trim().isEmpty()) {
-            car.setVinNumber(generateVinNumber());
+        if (request.getVin() == null || request.getVin().trim().isEmpty()) {
+            car.setVin(generateVinNumber());
         }
 
         Car savedCar = carRepository.save(car);
@@ -139,25 +139,25 @@ public class CarService {
         do {
             vinNumber = prefix + timestamp.substring(timestamp.length() - 10);
             timestamp = String.valueOf(System.currentTimeMillis());
-        } while (carRepository.existsByVinNumber(vinNumber));
+        } while (carRepository.existsByVin(vinNumber));
 
         return vinNumber;
     }
 
     private void validateCreateCarRequest(CreateCarRequest request) {
-        if (request.getVinNumber() != null && !request.getVinNumber().trim().isEmpty()) {
-            if (carRepository.existsByVinNumber(request.getVinNumber())) {
-                throw new BusinessException("Bu VIN raqam allaqachon mavjud: " + request.getVinNumber());
+        if (request.getVin() != null && !request.getVin().trim().isEmpty()) {
+            if (carRepository.existsByVin(request.getVin())) {
+                throw new BusinessException("Bu VIN raqam allaqachon mavjud: " + request.getVin());
             }
         }
     }
 
     private void validateUpdateCarRequest(CreateCarRequest request, Long carId) {
-        if (request.getVinNumber() != null && !request.getVinNumber().trim().isEmpty()) {
-            carRepository.findByVinNumber(request.getVinNumber())
+        if (request.getVin() != null && !request.getVin().trim().isEmpty()) {
+            carRepository.findByVin(request.getVin())
                     .ifPresent(car -> {
                         if (!car.getId().equals(carId)) {
-                            throw new BusinessException("Bu VIN raqam allaqachon mavjud: " + request.getVinNumber());
+                            throw new BusinessException("Bu VIN raqam allaqachon mavjud: " + request.getVin());
                         }
                     });
         }

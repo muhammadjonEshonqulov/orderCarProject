@@ -19,6 +19,7 @@ public class CarModelMapper {
         CarModelResponse response = new CarModelResponse();
         response.setId(carModel.getId());
         response.setName(carModel.getName());
+        response.setBrand(carModel.getBrand());
         response.setDescription(carModel.getDescription());
         response.setCategory(carModel.getCategory());
         response.setPrice(carModel.getPrice());
@@ -45,6 +46,7 @@ public class CarModelMapper {
 
         CarModel carModel = new CarModel();
         carModel.setName(request.getName());
+        carModel.setBrand(request.getBrand());
         carModel.setDescription(request.getDescription());
         carModel.setCategory(request.getCategory());
         carModel.setPrice(request.getPrice());
@@ -59,6 +61,7 @@ public class CarModelMapper {
         }
 
         carModel.setName(request.getName());
+        carModel.setBrand(request.getBrand());
         carModel.setDescription(request.getDescription());
         carModel.setCategory(request.getCategory());
         carModel.setPrice(request.getPrice());

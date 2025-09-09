@@ -17,8 +17,8 @@ public class Car extends BaseEntity {
     @Column(name = "color", nullable = false)
     private CarColor color;
 
-    @Column(name = "vin_number", unique = true, length = 17)
-    private String vinNumber;
+    @Column(name = "vin", unique = true, length = 17)
+    private String vin;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
@@ -33,10 +33,10 @@ public class Car extends BaseEntity {
     // Constructors
     public Car() {}
 
-    public Car(CarModel model, CarColor color, String vinNumber, Integer productionYear) {
+    public Car(CarModel model, CarColor color, String vin, Integer productionYear) {
         this.model = model;
         this.color = color;
-        this.vinNumber = vinNumber;
+        this.vin = vin;
         this.productionYear = productionYear;
     }
 
@@ -47,8 +47,8 @@ public class Car extends BaseEntity {
     public CarColor getColor() { return color; }
     public void setColor(CarColor color) { this.color = color; }
 
-    public String getVinNumber() { return vinNumber; }
-    public void setVinNumber(String vinNumber) { this.vinNumber = vinNumber; }
+    public String getVin() { return vin; }
+    public void setVin(String vin) { this.vin = vin; }
 
     public CarStatus getStatus() { return status; }
     public void setStatus(CarStatus status) { this.status = status; }

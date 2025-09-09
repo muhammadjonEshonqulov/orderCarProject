@@ -15,6 +15,9 @@ public class CarModel extends BaseEntity {
     @Column(name = "name", nullable = false, unique = true, length = 100)
     private String name;
 
+    @Column(name = "brand", length = 50)
+    private String brand;
+
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
@@ -37,8 +40,9 @@ public class CarModel extends BaseEntity {
     // Constructors
     public CarModel() {}
 
-    public CarModel(String name, String description, CarCategory category, BigDecimal price) {
+    public CarModel(String name, String brand, String description, CarCategory category, BigDecimal price) {
         this.name = name;
+        this.brand = brand;
         this.description = description;
         this.category = category;
         this.price = price;
@@ -47,6 +51,9 @@ public class CarModel extends BaseEntity {
     // Getters and Setters
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
+
+    public String getBrand() { return brand; }
+    public void setBrand(String brand) { this.brand = brand; }
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
